@@ -71,7 +71,7 @@ class ProductControllerTest {
         mockMvc.perform(get("/products/99"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.status").value(404))
-                .andExpect(jsonPath("$.detail").value("Product with 99 is not found"));
+                .andExpect(jsonPath("$.detail").value("Product with id: 99 is not found"));
     }
 
     @Test
