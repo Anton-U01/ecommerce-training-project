@@ -2,12 +2,14 @@ package com.ecommerce.product;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
 
 @SpringBootTest
+@Import(TestcontainersConfiguration.class)
 class ProductServiceApplicationTests {
 
     @Test
     void contextLoads() {
-        // Passes if the Spring application context starts without errors
+        // Passes if the Spring application context starts against a real Postgres
     }
 }

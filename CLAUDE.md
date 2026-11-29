@@ -63,5 +63,6 @@ docs/ROADMAP.md          tickets (local only, git-ignored)
 ## Project subagents (`.claude/agents/`)
 - `code-reviewer`: reviews the ticket's changes and explains findings. Never edits.
 - `debugger`: read-only root-cause investigation (logs, containers, Kafka/Rabbit, kind, CI).
+- `test-writer`: writes **test code only** (under `src/test/`), never implementation code.
 
-Neither of them writes implementation code. Delegate to them only when the user asks or the situation clearly fits.
+**Tests in "build together" mode:** after implementing or changing a service or controller method (or a custom repository query / HTTP client), delegate its tests to `test-writer` in the background, without waiting for the user to ask, and continue the implementation. Give it the service name and the exact classes/methods. Check its result before reporting the step as done. In "I code, you review" mode, don't use it unless the user asks.
